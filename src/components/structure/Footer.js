@@ -10,7 +10,9 @@ const Footer = () => {
         &copy; Cadd9 <span className="font-heading">艺术音乐中心</span> {`${currentYear}`}
       </p>
       <div className="flex flex-align-center flex-column-md-max">
-        <p className="mb-0 f-10 leading-normal pr-2">Cadd9 音乐艺术中心是北京妙手天成教育咨询有限公司旗下品牌</p>
+        <p className="mb-0 f-10 leading-normal pr-2">
+          <a href="/guide/" title="音乐留学与伯克利申请指南" style={{ color: "inherit", textDecoration: "inherit", font: "inherit" }}>Cadd9 音乐艺术中心</a>是北京妙手天成教育咨询有限公司旗下品牌
+        </p>
         <a href="http://beian.miit.gov.cn" className="web-id-number f-10">京ICP备2021035395号</a>
       </div>
     </div>

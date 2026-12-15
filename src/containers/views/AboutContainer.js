@@ -7,7 +7,7 @@ import ScrollAnimation from "react-animate-on-scroll";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 // import { aboutContent } from "../../data/about-content";
 // import { teamMembers } from "../../data/team-members";
-import { Helmet } from "react-helmet-async";
+import PageSeo from '../../PageSeo';
 
 import "../../styles/views/about.scss";
 import "react-lazy-load-image-component/src/effects/blur.css";
@@ -36,11 +36,7 @@ const AboutContainer = () => {
 
   return (
     <div className="about-container px-10">
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Cadd9 关于我们</title>
-        <meta name="description" content="Cadd9 公司介绍 团队介绍" />
-      </Helmet>
+      <PageSeo path="/about" />
 
       {loading ? (
         <p className="message">加载中...</p>
