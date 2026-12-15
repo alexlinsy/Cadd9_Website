@@ -7,7 +7,7 @@ import { LazyLoadImage } from "react-lazy-load-image-component";
 import MapContainer from "../../components/elements/MapContainer";
 import { motion } from "framer-motion";
 import ContactForm from "../../components/elements/ContactForm";
-import { Helmet } from "react-helmet-async";
+import PageSeo from '../../PageSeo';
 
 import "react-lazy-load-image-component/src/effects/blur.css";
 import "../../styles/views/contact.scss";
@@ -65,11 +65,7 @@ const ContactContainer = () => {
   }, []);
   return (
     <div className="px-10 contact-container">
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Cadd9 联系方式</title>
-        <meta name="description" content="Cadd9 联系方式 留言" />
-      </Helmet>
+      <PageSeo path="/contact" />
 
       {loading ? (
         <p className="message">加载中...</p>

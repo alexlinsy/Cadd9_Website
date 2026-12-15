@@ -8,7 +8,7 @@ import {
 } from "react-lazy-load-image-component";
 import HeaderSection from "../../components/elements/HeaderSection";
 import FeaturesCategoryCardCarousel from "../../components/elements/FeaturesCategoryCardCarousel";
-import { Helmet } from "react-helmet-async";
+import PageSeo from '../../PageSeo';
 
 import "react-lazy-load-image-component/src/effects/blur.css";
 import "../../styles/views/features.scss";
@@ -39,11 +39,7 @@ const FeaturesContainer = () => {
 
   return (
     <div className="feature-container px-10">
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Cadd9 课程特色</title>
-        <meta name="description" content="Cadd9 课程介绍 课程设计" />
-      </Helmet>
+      <PageSeo path="/features" />
       <HeaderSection title="服务特色" borderRequired />
       <div className="flex flex-column">
         {loading ? (

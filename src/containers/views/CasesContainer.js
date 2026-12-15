@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import CasesCardCarousel from "../../components/elements/CasesCardCarousel";
 import CasesVideoCarousel from "../../components/elements/CasesVideoCarousel";
 import HeaderSection from "../../components/elements/HeaderSection";
-import { Helmet } from "react-helmet-async";
+import PageSeo from '../../PageSeo';
 import useContentful from "../../hooks/useContentful";
 
 import "../../styles/views/cases.scss";
@@ -40,11 +40,7 @@ const CasesContainer = () => {
   }, []);
   return (
     <div className="flex flex-column px-10 cases-container">
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Cadd9 录取案例</title>
-        <meta name="description" content="Cadd9 录取offer展示" />
-      </Helmet>
+      <PageSeo path="/cases" />
       <HeaderSection title="录取案例" borderRequired />
 
       {loading ? (

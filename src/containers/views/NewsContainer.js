@@ -4,7 +4,7 @@ import HeaderSection from "../../components/elements/HeaderSection";
 import NewsCard from "../../components/elements/NewsCard";
 import { LazyLoadComponent } from "react-lazy-load-image-component";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { Helmet } from "react-helmet-async";
+import PageSeo from '../../PageSeo';
 import useContentful from "../../hooks/useContentful";
 
 import "../../styles/views/news.scss";
@@ -29,11 +29,7 @@ const NewsContainer = () => {
 
   return (
     <div className="news-container px-10">
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Cadd9 新闻</title>
-        <meta name="description" content="Cadd9 公司动态 新闻 媒体" />
-      </Helmet>
+      <PageSeo path="/news" />
       <HeaderSection title="新闻" borderRequired />
       <div className="news-section mt-8">
         {news && (

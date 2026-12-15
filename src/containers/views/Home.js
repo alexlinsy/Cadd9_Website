@@ -4,18 +4,14 @@ import HomeC from '../../assets/icons/homeC.svg';
 import HomeA from '../../assets/icons/homeA.svg';
 import HomeD from '../../assets/icons/homeD.svg';
 import Home9 from '../../assets/icons/home9.svg';
-import {Helmet} from 'react-helmet-async';
+import PageSeo from '../../PageSeo';
 
 import 'react-lazy-load-image-component/src/effects/blur.css';
 import '../../styles/views/home.scss';
 
 const Home = () => (
   <div className="home">
-    <Helmet>
-      <meta charSet="utf-8" />
-      <title>Cadd9 主页</title>
-      <meta name="description" content="Cadd9 主页展示" />
-    </Helmet>
+    <PageSeo path="/" />
     <motion.div
       className="home_header"
       initial={{opacity: 0}}

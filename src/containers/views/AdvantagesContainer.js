@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import AdvantagesCard from "../../components/elements/AdvantagesCard";
 import HeaderSection from "../../components/elements/HeaderSection";
 // import { advantagesData } from "../../data/advantages-data";
-import { Helmet } from "react-helmet-async";
+import PageSeo from '../../PageSeo';
 
 import "../../styles/views/advantages.scss";
 import useContentful from "../../hooks/useContentful";
@@ -31,11 +31,7 @@ const AdvantagesContainer = () => {
   }, []);
   return (
     <div className="px-10 advantages-container">
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Cadd9 我们的优势</title>
-        <meta name="description" content="Cadd9 公司优势介绍" />
-      </Helmet>
+      <PageSeo path="/advantages" />
       <HeaderSection title="我们的优势" borderRequired />
 
       {loading ? (
