@@ -1,0 +1,89 @@
+# master 更新后自动打包并发布到 https://cadd9.cn
+# 回滚：在服务器上运行
+#   sudo ls /home/deploy/releases
+#   sudo rsync -a /home/deploy/releases/<时间>/ /www/wwwroot/cadd9.cn/
+name: Deploy to cadd9.cn
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同一时间只跑一次部署，后来的排队等待
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.ref == 'refs/heads/master'
+    env:
+      SERVER: deploy@47.94.223.165
+      SITE: /www/wwwroot/cadd9.cn
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 16
+          cache: yarn
+
+      - name: Install dependencies
+        # contentful 声明需要 Node 18+，但项目使用 Node 16 打包正常，所以跳过版本检查
+        run: yarn install --frozen-lockfile --ignore-engines
+
+      - name: Build
+        env:
+          # 项目有代码风格警告，CI 为 true 时会被当成错误
+          CI: false
+          REACT_APP_CONTENTFUL_SPACE: ${{ secrets.REACT_APP_CONTENTFUL_SPACE }}
+          REACT_APP_CONTENTFUL_ACCESSS_TOKEN: ${{ secrets.REACT_APP_CONTENTFUL_ACCESSS_TOKEN }}
+          REACT_APP_LEANCLOUD_APP_ID: ${{ secrets.REACT_APP_LEANCLOUD_APP_ID }}
+          REACT_APP_LEANCLOUD_API_KEY: ${{ secrets.REACT_APP_LEANCLOUD_API_KEY }}
+          REACT_APP_LEANCLOUD_API_URL: ${{ secrets.REACT_APP_LEANCLOUD_API_URL }}
+          REACT_APP_GOOGLE_API_KEY: ${{ secrets.REACT_APP_GOOGLE_API_KEY }}
+        run: |
+          for name in REACT_APP_CONTENTFUL_SPACE REACT_APP_CONTENTFUL_ACCESSS_TOKEN \
+                      REACT_APP_LEANCLOUD_APP_ID REACT_APP_LEANCLOUD_API_KEY \
+                      REACT_APP_LEANCLOUD_API_URL REACT_APP_GOOGLE_API_KEY; do
+            [ -n "${!name}" ] || { echo "::error::缺少 Secret: $name"; exit 1; }
+          done
+          yarn build
+
+      - name: Check build output
+        run: |
+          for page in . about advantages cases contact features guide news partners; do
+            test -s "build/$page/index.html"
+          done
+          test -s build/sitemap.xml
+          test -s build/robots.txt
+
+      - name: Set up SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Back up current version (keep 5)
+        run: |
+          release=$(TZ=Asia/Shanghai date +%Y%m%d-%H%M%S)
+          ssh "$SERVER" "set -e
+            rsync -a --exclude .user.ini --exclude .well-known $SITE/ ~/releases/$release/
+            cd ~/releases
+            ls -1d 20* | sort -r | tail -n +6 | xargs -r rm -rf"
+
+      - name: Upload
+        run: rsync -rlz --delay-updates --chmod=D755,F644 build/ "$SERVER:$SITE/"
+
+      - name: Check live site
+        run: |
+          curl -fsS --retry 3 https://cadd9.cn/ | cmp - build/index.html
+          curl -fsS --retry 3 -o /dev/null https://cadd9.cn/guide/
