@@ -72,7 +72,7 @@ for (const path of routes) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(join(dir, 'index.html'), html);
 }
-const targets = routes.concat(['/guide/', '/guide/articles.html']);
+const targets = routes.concat(['/guide/', '/guide/articles.html', '/guide/berklee.html']);
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   targets.map(p => '  <url><loc>' + origin + p + '</loc></url>').join('\n') + '\n</urlset>\n';
