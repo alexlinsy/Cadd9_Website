@@ -21,6 +21,9 @@ function seo(path) {
     {'@type':'WebSite','@id':origin+'/#site',name:brand,url:origin+'/',publisher:{'@id':org},inLanguage:'zh-CN'},
     {'@type':({'/about':'AboutPage','/contact':'ContactPage','/news':'CollectionPage','/cases':'CollectionPage'})[path]||'WebPage','@id':url+'#page',name:title,url,description,inLanguage:'zh-CN',isPartOf:{'@id':origin+'/#site'},publisher:{'@id':org}}
   ]};
+  if(path==='/') {
+    schema['@graph'][2].relatedLink = [origin+'/guide/music-study-abroad.html', origin+'/guide/'];
+  }
   if(path==='/news') {
     schema['@graph'][2].relatedLink = [origin+'/guide/articles.html', origin+'/guide/'];
   }
