@@ -62,7 +62,7 @@ for (const path of routes) {
     '<script type="application/ld+json" data-rh="true">' + ld + '</script>';
   const fallback = '<noscript><main lang="zh-CN"><h1>' + esc(title) + '</h1><p>' + esc(description) +
     '</p><nav>' + nav + '</nav><p><a href="/guide/">音乐留学申请指南</a> · ' +
-    '<a href="/guide/articles.html">公众号文章目录</a></p>' +
+    '<a href="/guide/music-study-abroad.html">音乐留学机构与服务介绍</a> · <a href="/guide/articles.html">公众号文章目录</a></p>' +
     (path === '/news' ? '<h2>往期文章选读</h2><ul>' + articles + '</ul>' : '') +
     '<p>启用 JavaScript 可浏览完整网站及互动内容。</p></main></noscript>';
   const html = base.replace(/<title>[^<]*<\/title>|<meta\b[^>]*name="description"[^>]*>/gi, '')
@@ -72,7 +72,7 @@ for (const path of routes) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(join(dir, 'index.html'), html);
 }
-const targets = routes.concat(['/guide/', '/guide/articles.html', '/guide/berklee.html', '/guide/compare.html']);
+const targets = routes.concat(['/guide/', '/guide/articles.html', '/guide/berklee.html', '/guide/compare.html', '/guide/music-study-abroad.html']);
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   targets.map(p => '  <url><loc>' + origin + p + '</loc></url>').join('\n') + '\n</urlset>\n';
